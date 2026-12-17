@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Muriel ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff0f5, #ffc9dc);
+            font-family: Arial, sans-serif;
+            color: #c94b70;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 30px #e8a6bb;
+            position: relative;
+            z-index: 1;
+        }
+
+        .active {
+            display: block;
+            animation: appear 0.5s ease;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 30px;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #986477;
+        }
+
+        img {
+            width: 170px;
+            max-width: 100%;
+            border-radius: 15px;
+        }
+
+        .photo {
+            width: 240px;
+            max-height: 320px;
+            object-fit: contain;
+            border: 8px solid white;
+            box-shadow: 0 5px 15px #e8a6bb;
+            transform: rotate(-3deg);
+        }
+
+        button {
+            background: #e84d79;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 15px;
+            touch-action: manipulation;
+        }
+
+        .meter {
+            background: #ffdae5;
+            height: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 25px;
+        }
+
+        .fill {
+            background: #e84d79;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .heart-button {
+            font-size: 35px;
+            width: 80px;
+            height: 80px;
+            padding: 0;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            animation: float 6s linear forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="backgroundMusic"
+           autoplay
+           loop
+           preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SLIDE 1 -->
+
+    <div class="slide active" id="slide1">
+
+        <img src="sorry.gif" alt="Sad kitten">
+
+        <h1>I Messed Up, Muriel 🥺</h1>
+
+        <p>
+            But I'm ready to make it right.
+            Will you hear me out?
+        </p>
+
+        <button onclick="nextSlide(2)">
+            Listen to my heart ❤️ →
+        </button>
+
+    </div>
+
+    <!-- SLIDE 2 -->
+
+    <div class="slide" id="slide2">
+
+        <h1>I'm Really Sorry, My Love 🥺❤️</h1>
+
+        <img src="photo.jpg"
+             class="photo"
+             alt="Our sweet memory">
+
+        <h3>Please forgive me 🥺❤️</h3>
+
+        <p>
+            I know you don't want to get back together,
+            and as much as it hurts, I accept and respect
+            your decision. But a part of me still hopes
+            that someday, you'll want to come back.
+            I still want you, and I'll always hold on
+            to that hope without putting any pressure on you.
+        </p>
+
+        <p>
+            I know I can't undo what I did, but I can
+            definitely change, learn from my mistakes
+            and become a better person.
+            I'm genuinely sorry for hurting you,
+            and I wish I could take that pain away.
+        </p>
+
+        <p>
+            <strong>You mean so much to me, Babyloo! 🥺❤️</strong>
+        </p>
+
+        <button onclick="nextSlide(3)">
+            Can you forgive me? →
+        </button>
+
+    </div>
+
+    <!-- SLIDE 3 -->
+
+    <div class="slide" id="slide3">
+
+        <h2>FORGIVENESS METER ❤️</h2>
+
+        <img src="sad-bear.gif" alt="Sad bear">
+
+        <div class="meter">
+            <div class="fill" id="progress"></div>
+        </div>
+
+        <h2 id="percentage">0% FORGIVEN</h2>
+
+        <p>TAP THE HEART TO HEAL MY HEART!</p>
+
+        <button class="heart-button"
+                onclick="forgive()"
+                aria-label="Increase forgiveness">
+            ❤️
+        </button>
+
+    </div>
+
+    <!-- SLIDE 4 -->
+
+    <div class="slide" id="slide4">
+
+        <h2>FORGIVENESS METER ❤️</h2>
+
+        <img src="happy-bears.gif" alt="Hugging bears">
+
+        <div class="meter">
+            <div class="fill" style="width: 100%"></div>
+        </div>
+
+        <h2>100% FORGIVEN</h2>
+
+        <h1>Yayyy! I'm forgiven! 🥹❤️</h1>
+
+        <p>
+            I'm sorry, my love.
+            Let me make it up to you. ❤️
+        </p>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let percentage = 0;
+
+        const music = document.getElementById("backgroundMusic");
+
+        music.volume = 1.0;
+
+        // BACKGROUND MUSIC
+
+        function startMusic() {
+
+            if (music.paused) {
+
+                music.play().catch(() => {});
+
+            }
+
+        }
+
+        // Attempt to play immediately
+
+        startMusic();
+
+        window.addEventListener("load", startMusic);
+
+        // Fallback if browser blocks autoplay
+
+        document.addEventListener("click", startMusic);
+        document.addEventListener("touchend", startMusic);
+        document.addEventListener("keydown", startMusic);
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        // SLIDE TRANSITIONS
+
+        function nextSlide(number) {
+
+            document.querySelectorAll(".slide")
+                .forEach(slide => {
+                    slide.classList.remove("active");
+                });
+
+            document.getElementById("slide" + number)
+                .classList.add("active");
+
+            window.scrollTo(0, 0);
+
+        }
+
+        // FORGIVENESS METER
+
+        function forgive() {
+
+            if (percentage >= 100) return;
+
+            percentage += 10;
+
+            document.getElementById("progress")
+                .style.width = percentage + "%";
+
+            document.getElementById("percentage")
+                .textContent = percentage + "% FORGIVEN";
+
+            if (percentage === 100) {
+
+                setTimeout(() => {
+
+                    nextSlide(4);
+
+                    if (!reducedMotion) {
+
+                        for (let i = 0; i < 50; i++) {
+                            setTimeout(createHeart, i * 40);
+                        }
+
+                    }
+
+                }, 500);
+
+            }
+
+        }
+
+        // FLOATING HEARTS
+
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+            heart.textContent = "💗";
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                Math.random() * 25 + 15 + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+
+        }
+
+        if (!reducedMotion) {
+
+            setInterval(createHeart, 500);
+
+        }
+
+    </script>
+
+</body>
+</html>
